@@ -36,7 +36,7 @@ function Login({ cambiarPagina, setEmailUsuario}) {
             <input
                 className="loginInput"
                 type="password"
-                placeholder="Password"
+                placeholder="Contraseña"
                 value={password}
                 onChange={(event) => setPassword(event.target.value)}
             />

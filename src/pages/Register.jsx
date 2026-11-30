@@ -13,7 +13,7 @@ function Register({ cambiarPagina }) {
             <input
                 className="loginInput"
                 type="text"
-                placeholder="Username"
+                placeholder="Tu nombre"
                 onChange={(event) => setUsuario(event.target.value)}
             />
 
@@ -31,7 +31,7 @@ function Register({ cambiarPagina }) {
             <input
                 className="loginInput"
                 type="password"
-                placeholder="Password"
+                placeholder="Contraseña"
                 onChange={(event) => setPassword(event.target.value)}
             />
 

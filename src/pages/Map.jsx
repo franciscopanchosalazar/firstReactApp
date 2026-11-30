@@ -1,4 +1,4 @@
-import { MapContainer, TileLayer, Marker, useMap } from "react-leaflet";
+import { MapContainer, TileLayer, Marker, Popup, useMap } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import { useEffect } from "react";
 
@@ -17,7 +17,7 @@ function RecenterMap({ latitud, longitud }) {
     return null;
 }
 
-function Map({ latitud, longitud, setLatitud, setLongitud}) {
+function Map({ latitud, longitud, setLatitud, setLongitud, emailUsuario, avatarUsuario }) {
     useEffect(() => {
     navigator.geolocation.getCurrentPosition(
         (position) => {
@@ -27,6 +27,7 @@ function Map({ latitud, longitud, setLatitud, setLongitud}) {
     );
     }, []);
 
+    {/* Used to test */}
     console.log(latitud);
     console.log(longitud);
 
@@ -38,7 +39,7 @@ function Map({ latitud, longitud, setLatitud, setLongitud}) {
                 ]}
                 zoom={13}
                 style={{
-                    height: "500px",
+                    height: "300px",
                     width: "100%"
                 }}
             >
@@ -50,7 +51,33 @@ function Map({ latitud, longitud, setLatitud, setLongitud}) {
 
                 {
                     latitud && longitud && (
-                    <Marker position={[latitud, longitud]} />
+                        <>
+                        <Marker position={[latitud, longitud]}>
+                            <Popup>
+                                {/* Pasamos nombre de usuario e imagen al pin */} 
+                                <strong>{emailUsuario}</strong>
+                                <br />
+                                <img
+                                    src={avatarUsuario}
+                                    alt="User Avatar"
+                                    width="120"
+                                />
+                            </Popup>
+                        </Marker>
+
+                        <Marker
+                            position={[
+                                latitud + 0.002,
+                                longitud + 0.002
+                            ]}
+                        >
+                            <Popup>
+                                <strong>Ana</strong>
+                                <br />
+                                Looking for mums nearby.
+                            </Popup>
+                        </Marker>
+                    </>
                     )
                 }
 

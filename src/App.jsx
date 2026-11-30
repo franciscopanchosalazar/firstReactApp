@@ -59,6 +59,8 @@ return (
         longitud={longitud}
         setLatitud={setLatitud}
         setLongitud={setLongitud}
+        emailUsuario={emailUsuario}
+        avatarUsuario={avatarUsuario}
       />
     )}
 
