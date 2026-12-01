@@ -3,6 +3,7 @@ import { useState } from "react";
 // Here we import the functions from the different pages
 import Login from "./pages/Login";
 import Register from "./pages/Register";
+import CreateProfile from "./pages/Create_profile";
 import Profile from "./pages/Profile";
 import Avatar from "./pages/Avatar";
 import Map from "./pages/Map";
@@ -11,8 +12,11 @@ import Map from "./pages/Map";
 function App() {
   const [paginaActual, setPaginaActual] = useState("login");
   const [emailUsuario, setEmailUsuario] = useState("");
-  const [nombreUsuario, setNombreUsuario] = useState("");
   const [avatarUsuario, setAvatarUsuario] = useState("");
+  const [paginaRetornoAvatar, setPaginaRetornoAvatar] = useState("profile");
+  const [nombreUsuario, setNombreUsuario] = useState("");
+  const [edadUsuario, setEdadUsuario] = useState("");
+  const [descripcionUsuario, setDescripcionUsuario] = useState("");
 
   // Manages the map location
   const [latitud, setLatitud] = useState(null);
@@ -26,7 +30,6 @@ return (
       <Login 
         cambiarPagina={setPaginaActual}
         setEmailUsuario={setEmailUsuario} 
-        setNombreUsuario={setNombreUsuario}
       />
     )}
 
@@ -50,6 +53,7 @@ return (
         avatarUsuario={avatarUsuario}
         setAvatarUsuario={setAvatarUsuario} 
         cambiarPagina={setPaginaActual}
+        PaginaRetornoAvatar={paginaRetornoAvatar}
       />
     )}
 
@@ -62,6 +66,15 @@ return (
         emailUsuario={emailUsuario}
         avatarUsuario={avatarUsuario}
       />
+    )}
+
+    {paginaActual === "create_profile" && (
+        <CreateProfile
+          avatarUsuario={avatarUsuario}
+          cambiarPagina={setPaginaActual}
+          setPaginaRetornoAvatar={setPaginaRetornoAvatar}
+          setAvatarUsuario={setAvatarUsuario}
+        />
     )}
 
   </div>

@@ -39,6 +39,7 @@ function Register({ cambiarPagina }) {
 
             <button
                 className="mainButton"
+                onClick={() => cambiarPagina("create_profile")}
             >
                 Crear cuenta
             </button>

@@ -17,7 +17,7 @@ import avatar_14 from "../assets/avatars/mam_avatar_14.jpeg";
 import avatar_15 from "../assets/avatars/mam_avatar_15.jpeg";
 
 // Storages all the imported avatars into an array
-function Avatar({ avatarUsuario, setAvatarUsuario, cambiarPagina }) {
+function Avatar({ avatarUsuario, setAvatarUsuario, cambiarPagina, PaginaRetornoAvatar }) {
     const avatares = [
         avatar_1, avatar_2, avatar_3, avatar_4, avatar_5,
         avatar_6, avatar_7, avatar_8, avatar_9, avatar_10,
@@ -43,7 +43,7 @@ function Avatar({ avatarUsuario, setAvatarUsuario, cambiarPagina }) {
     }
                             onClick={() => {
                                 setAvatarUsuario(avatar);
-                                cambiarPagina("profile");
+                                cambiarPagina(PaginaRetornoAvatar);
                             }}
                         />
                     ))
