@@ -1,11 +1,11 @@
 import "../styles/Auth.css";
 import { useState } from "react";
 
-function Register({ cambiarPagina }) {
-    const [usuario, setUsuario] = useState("");
-    const [email, setEmail] = useState("");
-    const [password, setPassword] = useState("");
-
+function Register({ 
+    cambiarPagina, alias, setAlias, 
+    emailUsuario, setEmailUsuario,
+    password, setPassword
+    }) {
     return (
         <div className="mainContainer">
             <h1 className="mainTitle">Registro</h1>
@@ -13,8 +13,9 @@ function Register({ cambiarPagina }) {
             <input
                 className="loginInput"
                 type="text"
-                placeholder="Tu nombre"
-                onChange={(event) => setUsuario(event.target.value)}
+                placeholder="Tu nombre o alias"
+                value={alias}
+                onChange={(event) => setAlias(event.target.value)}
             />
 
             <br />
@@ -23,7 +24,8 @@ function Register({ cambiarPagina }) {
                 className="loginInput"
                 type="email"
                 placeholder="Email"
-                onChange={(event) => setEmail(event.target.value)}
+                value={emailUsuario}
+                onChange={(event) => setEmailUsuario(event.target.value)}
             />
 
             <br />
@@ -32,6 +34,7 @@ function Register({ cambiarPagina }) {
                 className="loginInput"
                 type="password"
                 placeholder="Contraseña"
+                value={password}
                 onChange={(event) => setPassword(event.target.value)}
             />
 

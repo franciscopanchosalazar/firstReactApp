@@ -1,10 +1,16 @@
 import { useEffect, useState } from "react";
 import defaultAvatar from "../assets/avatars/blank_avatar.jpg";
 
-function CreateProfile({ avatarUsuario, cambiarPagina, setPaginaRetornoAvatar, setAvatarUsuario }) {
-    const [nombreUsuario, setNombreUsuario] = useState("");
-    const [fechaNacimiento, setFechaNacimiento] = useState("");
-    const [descripcion, setDescripcion] = useState("");
+function CreateProfile({ 
+    avatarUsuario, cambiarPagina, 
+    setPaginaRetornoAvatar, setAvatarUsuario,
+    alias, setAlias, 
+    fechaNacimiento, setFechaNacimiento, 
+    ciudad, setCiudad,
+    comuna, setComuna, 
+    descripcion, setDescripcion,
+    perfilCreado, setPerfilCreado
+}) {
 
     useEffect(() => {
         setAvatarUsuario((avatarActual) =>
@@ -14,7 +20,9 @@ function CreateProfile({ avatarUsuario, cambiarPagina, setPaginaRetornoAvatar, s
     
     return (
         <div className="mainContainer">
-            <h1 className="mainTitle">Crear perfil</h1>
+            <h1 className="mainTitle">
+                {perfilCreado ? "Editar perfil" : "Crear perfil"}   
+            </h1>
 
             <img
                 src={avatarUsuario}
@@ -25,19 +33,59 @@ function CreateProfile({ avatarUsuario, cambiarPagina, setPaginaRetornoAvatar, s
                     cambiarPagina("avatar");
                 }}
             />
+     
+            <br />
+            <br />
+            
+            <input
+                className="loginInput"
+                type="text"
+                placeholder="Alias"
+                value={alias}
+                onChange={(event) => setAlias(event.target.value)}
+            />
 
-            <input className="loginInput"
+            <label>Fecha de nacimiento</label>
+            <input 
+                className="loginInput"
                 type="date"
                 value={fechaNacimiento}
                 onChange={(event) => setFechaNacimiento(event.target.value)}
             />
 
-            <textarea className="loginInput"
+            <input
+                className="loginInput"
+                type="text"
+                placeholder="Ciudad"
+                value={ciudad}
+                onChange={(event) => setCiudad(event.target.value)}
+            />
+
+            <input
+                className="loginInput"
+                type="text"
+                placeholder="Comuna"
+                value={comuna}
+                onChange={(event) => setComuna(event.target.value)}
+            />
+
+            <textarea 
+                className="loginInput"
                 maxLength={200}
                 placeholder="Cuéntanos un poco sobre ti..."
                 value={descripcion}
                 onChange={(event) => setDescripcion(event.target.value)}
             />
+
+            <button 
+                className="mainButton"
+                onClick={() => {
+                    cambiarPagina("profile");
+                    setPerfilCreado(true);
+                }}
+            >
+                {perfilCreado ? "Guardar cambios" : "Crear perfil"}
+            </button>
 
         </div>
     );

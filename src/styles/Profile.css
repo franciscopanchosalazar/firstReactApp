@@ -1,0 +1,45 @@
+.profileCard {
+    max-width: 500px;
+    margin: 10px auto;
+    padding: 25px;
+    border-radius: 15px;
+    background-color: white;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+}
+
+.profileAvatar {
+    display: block;
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 20px auto;
+    border-radius: 50%;
+    object-fit: cover;
+    cursor: pointer;
+}
+
+.profileAlias {
+    text-align: center;
+    margin-bottom: 8px;
+    color: #4e3a47;
+}
+
+.profileEmail {
+    text-align: center;
+    color: #7a7a7a;
+    margin-bottom: 15px;
+}
+
+.profileDescription {
+    margin-top: 15px;
+    line-height: 1.5;
+}
+
+.profileDetails {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 15px 0;
+    color: #666;
+    font-size: 14px;
+    flex-wrap: wrap;
+}

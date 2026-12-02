@@ -10,13 +10,21 @@ import Map from "./pages/Map";
 
 // const [currentValue, modifierFunction] = createTheFunction("passedValue")
 function App() {
+  // Global states accesible from any other page when passed as promps
   const [paginaActual, setPaginaActual] = useState("login");
-  const [emailUsuario, setEmailUsuario] = useState("");
-  const [avatarUsuario, setAvatarUsuario] = useState("");
   const [paginaRetornoAvatar, setPaginaRetornoAvatar] = useState("profile");
-  const [nombreUsuario, setNombreUsuario] = useState("");
+  const [perfilCreado, setPerfilCreado] = useState(false);
+
+  const [emailUsuario, setEmailUsuario] = useState("");
+  const [password, setPassword] = useState("");
+
+  const [avatarUsuario, setAvatarUsuario] = useState("");
+  const [alias, setAlias] = useState("");
+  const [fechaNacimiento, setFechaNacimiento] = useState("");
+  const [ciudad, setCiudad] = useState("");
+  const [comuna, setComuna] = useState("");
+  const [descripcion, setDescripcion] = useState("");
   const [edadUsuario, setEdadUsuario] = useState("");
-  const [descripcionUsuario, setDescripcionUsuario] = useState("");
 
   // Manages the map location
   const [latitud, setLatitud] = useState(null);
@@ -35,15 +43,29 @@ return (
 
     {/* if paginaActual = register, pass cambiarPagina to the Register function (in Register.jsx) */}
     {paginaActual === "register" && (
-      <Register cambiarPagina={setPaginaActual} />
+      <Register 
+      cambiarPagina={setPaginaActual} 
+      alias={alias}
+      setAlias={setAlias}
+      emailUsuario={emailUsuario}    
+      setEmailUsuario={setEmailUsuario} 
+      password={password}
+      setPassword={setPassword}
+      />
     )}
 
     {/* if paginaActual = profile, pass 3 arguments to the Profile function (in Profile.jsx) */}
     {paginaActual === "profile" && (
       <Profile 
-      emailUsuario={emailUsuario}
-      avatarUsuario={avatarUsuario}
       cambiarPagina={setPaginaActual}
+      avatarUsuario={avatarUsuario}
+      setPaginaRetornoAvatar={setPaginaRetornoAvatar}
+      emailUsuario={emailUsuario}
+      alias={alias}
+      fechaNacimiento={fechaNacimiento}
+      ciudad={ciudad}
+      comuna={comuna}
+      descripcion={descripcion}
       />
     )}
 
@@ -63,8 +85,12 @@ return (
         longitud={longitud}
         setLatitud={setLatitud}
         setLongitud={setLongitud}
-        emailUsuario={emailUsuario}
+        alias={alias}
+        fechaNacimiento={fechaNacimiento}
         avatarUsuario={avatarUsuario}
+        ciudad={ciudad}
+        comuna={comuna}
+        cambiarPagina={setPaginaActual}
       />
     )}
 
@@ -74,6 +100,24 @@ return (
           cambiarPagina={setPaginaActual}
           setPaginaRetornoAvatar={setPaginaRetornoAvatar}
           setAvatarUsuario={setAvatarUsuario}
+
+          alias={alias}
+          setAlias={setAlias}
+
+          fechaNacimiento={fechaNacimiento}
+          setFechaNacimiento={setFechaNacimiento}
+          
+          ciudad={ciudad}
+          setCiudad={setCiudad}
+
+          comuna={comuna}
+          setComuna={setComuna}
+
+          descripcion={descripcion}
+          setDescripcion={setDescripcion}
+
+          perfilCreado={perfilCreado} 
+          setPerfilCreado={setPerfilCreado}
         />
     )}
 
